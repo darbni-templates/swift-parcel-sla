@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Job {{ job.tracking_no }}{% endblock %}
+{% block content %}
+<h1>Job {{ job.tracking_no }}</h1>
+<dl>
+  <dt>Client</dt><dd>{{ job.client }}</dd>
+  <dt>Consignee</dt><dd>Consignee: {{ job.consignee }}, {{ job.phone }}</dd>
+  <dt>Address</dt><dd>{{ job.address }}, {{ job.area }}</dd>
+  <dt>Status</dt><dd>Status: {{ job.status }}</dd>
+  <dt>Hub</dt><dd>{{ job.hub }} ({{ job.km }} km)</dd>
+  <dt>Driver</dt><dd>{{ job.driver or "Not assigned" }}</dd>
+  <dt>Due</dt><dd>Due: {{ job.due_at | bahrain_time }}</dd>
+  {% if job.delivered_at %}<dt>Delivered</dt><dd>Delivered: {{ job.delivered_at | bahrain_time }}</dd>{% endif %}
+  {% if job.failed_at %}<dt>Failed</dt><dd>Failed: {{ job.failed_at | bahrain_time }}, {{ job.failed_reason }}</dd>{% endif %}
+  <dt>Late</dt><dd>Late: {{ "yes" if late else "no" }}</dd>
+  <dt>Fax</dt><dd>Fax confirmation: {% if confirmation %}sent to {{ confirmation.fax_number }} on {{ confirmation.sent_at | bahrain_time }}{% else %}none{% endif %}</dd>
+</dl>
+<p><a href="/jobs/{{ job.tracking_no }}/label">Print the label</a></p>
+{% endblock %}

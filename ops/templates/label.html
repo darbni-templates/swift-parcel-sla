@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Label {{ job.tracking_no }}{% endblock %}
+{% block content %}
+<div class="label">
+  <p class="big">{{ job.tracking_no }}</p>
+  <p>Consignee: {{ job.consignee }}</p>
+  <p>{{ job.address }}, {{ job.area }}</p>
+  <p>Phone: {{ job.phone }}</p>
+  <p>Hub: {{ job.hub }}</p>
+  <p>Swift Parcel</p>
+</div>
+{% endblock %}

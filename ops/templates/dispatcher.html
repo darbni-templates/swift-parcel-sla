@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dispatcher{% endblock %}
+{% block content %}
+<h1>Open jobs: {{ jobs | length }}</h1>
+<table>
+  <tr><th>Tracking no</th><th>Consignee</th><th>Area</th><th>Client</th><th>Driver</th><th>Status</th><th>Due</th><th></th></tr>
+  {% for job in jobs %}
+  <tr>
+    <td><a href="/jobs/{{ job.tracking_no }}">{{ job.tracking_no }}</a></td>
+    <td>{{ job.consignee }}</td>
+    <td>{{ job.area }}</td>
+    <td>{{ job.client }}</td>
+    <td>{{ job.driver or "Not assigned" }}</td>
+    <td>{{ job.status }}</td>
+    <td>{{ job.due_at | bahrain_time }}</td>
+    <td>{% if job.late %}LATE{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
